@@ -1,0 +1,226 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  background: #080808;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background: #080808;
+  overflow-x: hidden;
+}
+
+button, a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #e52b22;
+  color: white;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin: auto;
+}
+
+.section-label {
+  color: #ef382c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 900;
+  line-height: .95;
+  text-transform: uppercase;
+}
+
+.red-text {
+  color: #ef382c;
+}
+
+/* BUTTON REFINEMENTS */
+
+.primary-btn,
+.outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 25px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .3s ease,
+    background .3s ease,
+    border-color .3s ease,
+    color .3s ease;
+  will-change: transform;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #ef382c 0%, #c91f19 100%);
+  color: white;
+  border: 1px solid #e52b22;
+  box-shadow: 0 4px 14px #e52b2215;
+}
+
+.primary-btn:hover {
+  background: linear-gradient(135deg, #ff5144 0%, #e52b22 100%);
+  box-shadow:
+    0 0 12px #e52b2240,
+    0 0 28px #e52b2230;
+  transform: translateY(-2px) scale(1.025);
+}
+
+.primary-btn:active,
+.outline-btn:active {
+  transform: scale(.97);
+}
+
+.outline-btn {
+  border: 1px solid #ffffff40;
+  color: white;
+  background: linear-gradient(135deg, #ffffff08, #ffffff02);
+}
+
+.outline-btn:hover {
+  border-color: #ef382c;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e52b2220, #e52b2208);
+  box-shadow: 0 0 20px #e52b2225;
+  transform: translateY(-2px) scale(1.025);
+}
+
+button {
+  transition:
+    transform .25s ease,
+    background .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ef382c;
+  outline-offset: 4px;
+}
+
+/* GENERAL HOVER TRANSITIONS */
+
+.nav-link {
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  transition: color .25s ease;
+}
+
+.nav-link:hover {
+  color: #ef382c;
+}
+
+.hex-pattern {
+  background-image:
+    radial-gradient(#ffffff12 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+/* SCROLLING AND SECTION REVEALS */
+
+section[id] {
+  scroll-margin-top: 82px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reusable reveal animation for Framer Motion elements */
+.reveal-up {
+  will-change: opacity, transform;
+}
+
+.reveal-card {
+  will-change: opacity, transform;
+}
+
+/* Smooth image and card transitions */
+img {
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ef382c, #8d1713);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff493b;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
