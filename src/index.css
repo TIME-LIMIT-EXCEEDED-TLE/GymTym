@@ -224,3 +224,155 @@ img {
     transition-duration: .01ms !important;
   }
 }
+
+/* Spacing for the services, plans, registration and contact panels.
+   These rules also take precedence over the global margin and padding reset. */
+.spaced-section {
+  padding-block: clamp(72px, 8vw, 112px);
+}
+
+.spaced-section .container > div:first-child,
+.registration-section .container > div:first-child {
+  margin-bottom: clamp(38px, 5vw, 64px);
+}
+
+.spaced-section .section-label,
+.registration-section .section-label {
+  line-height: 1.5;
+}
+
+.spaced-section .container > div:first-child .section-label,
+.registration-section .container > div:first-child .section-label {
+  margin-bottom: 18px;
+}
+
+#services .container > div:nth-child(2),
+#plans .container > div:nth-child(2) {
+  gap: clamp(20px, 2.6vw, 36px);
+}
+
+.service-card,
+.plan-card {
+  min-width: 0;
+  padding: clamp(24px, 2.8vw, 40px);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.service-card > svg {
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.service-card h3 {
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+.service-card p {
+  margin-top: 16px;
+  margin-bottom: 24px;
+  line-height: 1.75;
+  flex: 1;
+}
+
+.service-card a {
+  margin-top: auto;
+  min-height: 36px;
+  gap: 8px;
+}
+
+.plan-card > .section-label { margin-bottom: 20px; }
+.plan-card > .section-label + div { margin-top: 4px; line-height: 1.15; }
+.plan-card > p { margin-top: 10px; }
+.plan-card > ul {
+  margin-block: 24px;
+  padding-top: 24px;
+}
+.plan-card li { line-height: 1.55; }
+.plan-card > .section-label ~ div.absolute {
+  padding: 7px 16px;
+}
+.plan-card > div.absolute {
+  padding: 7px 16px;
+  line-height: 1.3;
+}
+#plans .container > p { margin-top: 28px; }
+
+.registration-section { padding-block: clamp(64px, 7vw, 100px); }
+.registration-section .container > .mx-auto {
+  padding: clamp(24px, 4vw, 48px);
+}
+.registration-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.registration-section form > * { margin: 0; }
+.registration-section form label > span { margin-bottom: 10px; }
+.registration-section input,
+.registration-section select,
+.registration-section textarea {
+  padding: 14px 16px;
+  min-width: 0;
+}
+.registration-section .registration-submit {
+  margin-top: 0;
+  padding: 16px 24px;
+}
+
+#contact .contact-panel { padding: clamp(26px, 4vw, 56px); }
+#contact .contact-panel > .section-label { margin-bottom: 16px; }
+#contact .contact-panel > div:first-child { margin-bottom: 24px; }
+#contact .contact-panel > p { margin-top: 18px; }
+#contact .contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 28px;
+}
+#contact .contact-actions > a {
+  display: flex;
+  min-height: 48px;
+  padding: 13px 18px;
+  margin: 0;
+}
+#contact .contact-panel > div:last-child {
+  margin-top: 28px;
+  padding-top: 20px;
+}
+
+@media (min-width: 768px) {
+  #contact .contact-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  #contact .contact-actions > a { flex: 1 1 155px; }
+}
+
+@media (max-width: 767px) {
+  #services .container > div:nth-child(2),
+  #plans .container > div:nth-child(2) { gap: 26px; }
+  .registration-section form > .grid { gap: 18px; }
+  #contact .contact-actions > a:hover,
+  .service-card a:hover { transform: none; }
+}
+
+#about .primary-btn { margin-top: 8px; }
+#about .my-8 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-block: 24px;
+}
+.registration-section .container > .mx-auto { margin-inline: auto; }
+.service-card a {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}

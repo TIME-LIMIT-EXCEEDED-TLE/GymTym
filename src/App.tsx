@@ -66,7 +66,7 @@ const reveal: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 }
 const stagger: Variants = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }
-const lift = { y: -8, transition: { duration: 0.25 } }
+const lift = { y: -3, transition: { duration: 0.25 } }
 const inputClass = 'w-full rounded-md border border-white/10 bg-black px-4 py-4 text-sm text-white outline-none transition focus:border-red-500'
 
 function Reveal({ children, className, group }: { children: ReactNode; className?: string; group?: boolean }) {
@@ -474,12 +474,12 @@ const handleRegistration = async (event: FormEvent<HTMLFormElement>) => {
         </section>
 
         {/* SERVICES */}
-        <section id="services" className="scroll-mt-20 bg-[#101010] py-28">
+        <section id="services" className="spaced-section scroll-mt-20 bg-[#101010] py-28">
           <div className="container">
             <Title label="WHAT WE OFFER" lead="TRAIN WITH" accent="PURPOSE." />
             <Reveal group className="grid gap-6 md:grid-cols-3">
               {services.map(({ icon: Icon, title, desc }) => (
-                <motion.div key={title} variants={reveal} whileHover={lift} className="border border-white/10 bg-zinc-900/70 p-8 transition-colors hover:border-red-500/60">
+                <motion.div key={title} variants={reveal} whileHover={lift} className="service-card border border-white/10 bg-zinc-900/70 p-8 transition-colors hover:border-red-500/60">
                   <Icon size={34} className="mb-8 text-red-500" />
                   <h3 className="font-['Barlow_Condensed'] text-3xl font-bold uppercase">{title}</h3>
                   <p className="mt-5 text-sm leading-7 text-gray-500">{desc}</p>
@@ -491,12 +491,12 @@ const handleRegistration = async (event: FormEvent<HTMLFormElement>) => {
         </section>
 
         {/* MEMBERSHIP */}
-        <section id="plans" className="scroll-mt-20 py-28">
+        <section id="plans" className="spaced-section scroll-mt-20 py-28">
           <div className="container">
             <Title label="MEMBERSHIP PLANS" lead="INVEST IN" accent="YOURSELF." />
             <Reveal group className="grid gap-7 md:grid-cols-3">
               {plans.map(plan => (
-                <motion.div key={plan.name} variants={reveal} whileHover={lift} className={`relative flex flex-col border p-9 ${plan.popular ? 'border-red-500 bg-[#171010] shadow-[0_0_40px_#e52b2215]' : 'border-white/10 bg-[#101010]'}`}>
+                <motion.div key={plan.name} variants={reveal} whileHover={lift} className={`plan-card relative flex flex-col border p-9 ${plan.popular ? 'border-red-500 bg-[#171010] shadow-[0_0_40px_#e52b2215]' : 'border-white/10 bg-[#101010]'}`}>
                   {plan.popular && <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-red-600 px-5 py-2 text-[10px] font-black tracking-widest">MOST POPULAR</div>}
                   <div className="section-label">{plan.name} PLAN</div>
                   <div className="mt-7 text-5xl font-black"><span className="text-2xl text-red-500">₹</span>{plan.price}</div>
@@ -513,7 +513,7 @@ const handleRegistration = async (event: FormEvent<HTMLFormElement>) => {
         </section>
 
         {/* REGISTRATION */}
-        <section id="register" className="relative scroll-mt-20 bg-[#101010] py-28">
+        <section id="register" className="registration-section relative scroll-mt-20 bg-[#101010] py-28">
           <div className="hex-pattern pointer-events-none absolute inset-0 opacity-20" />
           <div className="container relative z-10">
             <Title label="BECOME A MEMBER" lead="START YOUR" accent="JOURNEY." />
@@ -569,7 +569,7 @@ const handleRegistration = async (event: FormEvent<HTMLFormElement>) => {
 <button
   type="submit"
   disabled={submitting}
-  className="primary-btn w-full justify-center py-5 disabled:cursor-not-allowed disabled:opacity-60"
+  className="registration-submit primary-btn w-full justify-center py-5 disabled:cursor-not-allowed disabled:opacity-60"
 >
   {submitting ? 'SUBMITTING...' : 'SUBMIT REGISTRATION'}
   {!submitting && <ArrowRight size={17} />}
@@ -641,7 +641,7 @@ const handleRegistration = async (event: FormEvent<HTMLFormElement>) => {
             </div>
 
             {/* RIGHT SIDE */}
-            <div className="flex min-h-[480px] flex-col justify-center border border-white/10 bg-[#141414] p-9 md:p-14">
+            <div className="contact-panel flex min-h-[480px] flex-col justify-center border border-white/10 bg-[#141414] p-9 md:p-14">
               <div className="mb-8 flex h-16 w-16 items-center justify-center bg-red-600">
                 <Dumbbell size={30} />
               </div>
@@ -658,7 +658,7 @@ const handleRegistration = async (event: FormEvent<HTMLFormElement>) => {
                 strength and work towards becoming your best self.
               </p>
 
-              <div className="mt-12 space-y-5">
+              <div className="contact-actions mt-12 space-y-5">
                 <a
                   href="#plans"
                   className="primary-btn w-full justify-center py-5"
