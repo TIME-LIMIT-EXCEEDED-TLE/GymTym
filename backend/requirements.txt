@@ -4,6 +4,6 @@ uvicorn
 sqlalchemy
 psycopg[binary]
 python-dotenv
-passlib[bcrypt]
-python-jose[cryptography]
+passlib[argon2]
+PyJWT[crypto]
 email-validator

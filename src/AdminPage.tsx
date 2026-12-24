@@ -1,5 +1,6 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight,
@@ -11,6 +12,8 @@ import {
   Dumbbell,
 } from 'lucide-react'
 
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
+
 export default function AdminPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -18,7 +21,13 @@ export default function AdminPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    fetch(`${API}/api/owner/me`, { credentials: 'include' })
+      .then(response => { if (response.ok) window.location.replace('/owner') })
+      .catch(() => undefined)
+  }, [])
+
+  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError('')
 
@@ -30,10 +39,17 @@ export default function AdminPage() {
     setLoading(true)
 
     try {
-      // Authentication API will be connected in the next step.
-      setError('Owner authentication API is not connected yet.')
-    } catch {
-      setError('Unable to connect. Please try again.')
+      const response = await fetch(`${API}/api/owner/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email: email.trim(), password }),
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.detail || 'Unable to sign in.')
+      window.location.assign('/owner')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to connect. Please try again.')
     } finally {
       setLoading(false)
     }

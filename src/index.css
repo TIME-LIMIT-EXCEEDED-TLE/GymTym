@@ -534,3 +534,10 @@ footer .container > div:last-child {
     transition-duration: .01ms !important;
   }
 }
+
+
+@media print {
+  body * { visibility: hidden !important; }
+  .gymtym-receipt, .gymtym-receipt *, .member-gymtym-receipt, .member-gymtym-receipt * { visibility: visible !important; }
+  .gymtym-receipt, .member-gymtym-receipt { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; max-width: none !important; border: 0 !important; box-shadow: none !important; }
+}
